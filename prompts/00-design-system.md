@@ -1,6 +1,6 @@
 # 00 · Design system
 
-Status: approved
+Status: done
 <!-- review → approved → done. Only the user approves. -->
 
 ## On screen

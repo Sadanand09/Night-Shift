@@ -71,8 +71,8 @@ Correctness and safety rest on these. Never break one without asking. Every plan
 
 ### F0 · Design system
 **What the user gets:** nothing they can see yet, but every page after this looks like one app, because every color, font and button comes from one place.
-- **Principle: one source of truth.** Every value in `prompt-assets/design-system.png` becomes a token in `app/globals.css` (Tailwind theme): colors, fonts, type sizes, spacing, radii, borders, shadows and the glass blur. Pages and components use token names only, never raw hex colors, pixel sizes or font names.
-- **The look:** a night-time warehouse. A near-black page, frosted glass panels, paper-white text. Amber is the only accent and means "you're needed" (Take over, Approve, a raised hand); never use it for decoration. Green means working or done, red means bugs and LIVE. Each tester keeps its own color everywhere: Regular, Skeptic, Accountant, Commuter, and the Lead.
+- **Principle: one source of truth.** Every value in `prompt-assets/design-system.png` becomes a token in `app/globals.css` (Tailwind theme): colors, fonts, type sizes, spacing, radii, borders, shadows and the glass blur. Pages and components use token names only, never raw hex colors, pixel sizes or font names. `npm run lint` blocks raw values in `app/` and `components/`, and Tailwind's own colors and type sizes are off.
+- **The look:** a night-time warehouse. A near-black page, frosted glass panels, paper-white text. Amber is the only accent and means "you're needed" (Take over, Approve, a raised hand); never use it for decoration. Solid amber is only for that; the Paused pill and the MEDIUM tag may use a faint amber tint. Green means working or done, red means bugs and LIVE. Each tester keeps its own color everywhere: Regular, Skeptic, Accountant, Commuter, and the Lead.
 - **Fonts** through `next/font`: Fraunces (light) for display, headings, money and the tester's "now" line; Inter for the UI; JetBrains Mono for labels, codes, URLs and timers.
 - **Components** in `components/ui/`, each with every state it needs (hover, focus, pressed, disabled): buttons (primary, amber, ghost, small, icon), status pills (Queued, Working, Needs you, Paused, Done), LIVE / replay / ended tags, severity tags, a glass panel, a text input and textarea, a checkbox, segmented tabs, a toast with an action, a tester avatar and crew chip, a keyboard key, a live tile (header, browser frame, "now" line), a bug card, an approval card and the code-from-inbox box.
 - **The `/design-system` page** shows every token and component in the same layout as the image, so we can compare them side by side at 1440 and 390 px. It works in development only and returns 404 in production.
@@ -227,6 +227,7 @@ End every change with these, short, and leave out empty ones:
 - `keeperPage: false`, so Live View always shows the app.
 - Clerk leaves hidden inputs: count sign-in and code screens only when visible. Payment detection counts hidden elements too.
 - Never iframe `browserbase.com/sessions/<id>`: it redirects to sign-in. Use the Session Replay API.
+- Never give a spacing token and a width token the same name in `app/globals.css`: Tailwind picks the spacing one (`max-w-page` became 28 px).
 - Dates are formatted in the browser: the server runs in UTC.
 - On Windows, Git Bash turns values that start with `/` (like `/sign-in`) into a folder path before the Railway CLI sees them. Set them from PowerShell and read them back.
 - The Railway CLI can report success and save nothing. Read every setting back.
