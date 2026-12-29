@@ -67,7 +67,7 @@ export function TextArea({
         rows={rows}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={cx(BOX, "block resize-none py-2.5", className)}
+        className={cx(BOX, "block resize-none py-3", className)}
         {...props}
       />
     </FieldShell>
@@ -83,7 +83,7 @@ export function Checkbox({
       <span className="relative grid size-5 shrink-0 place-items-center">
         <input
           type="checkbox"
-          className="peer absolute inset-0 cursor-pointer appearance-none rounded-tag border border-stroke-strong/60 transition duration-150 ease-night checked:border-paper checked:bg-paper hovered:border-paper pressed:scale-98 focused:focus-ring"
+          className="peer absolute inset-0 cursor-pointer appearance-none rounded-tag border border-stroke-strong/60 transition duration-150 ease-night checked:border-paper checked:bg-paper hovered:border-paper not-checked:pressed:bg-layer-pressed pressed:scale-98 focused:focus-ring"
           {...props}
         />
         <CheckIcon className="pointer-events-none relative size-3 text-ink opacity-0 peer-checked:opacity-100" />

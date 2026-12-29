@@ -74,10 +74,14 @@
   --text-money--letter-spacing: -0.02em;
   --text-display: 2.125rem;
   --text-display--line-height: 1.15;
+  --text-screen-title: 1.5rem;
+  --text-screen-title--line-height: 1.2;
   --text-code: 1.375rem;
   --text-code--line-height: 1.1;
   --text-now: 1.1875rem;
   --text-now--line-height: 1.38;
+  --text-speech: 0.9375rem;
+  --text-speech--line-height: 1.6;
   --text-intro: 1rem;
   --text-intro--line-height: 1.45;
   --text-title: 0.9375rem;
@@ -115,7 +119,7 @@
   --spacing-control: 2.375rem;
   --spacing-control-lg: 3.125rem;
   --spacing-field: 2.75rem;
-  --spacing-page: 1.75rem;
+  --spacing-gutter: 1.75rem;
 
   /* Radius */
   --radius-*: initial;
@@ -150,6 +154,7 @@
   --container-*: initial;
   --container-page: 100rem;
   --container-text: 34rem;
+  --grid-template-columns-detail: max-content 1fr;
   --grid-template-columns-hero: 1.25fr 1fr;
   --grid-template-columns-tokens: 1.2fr 1fr;
   --grid-template-columns-controls: 1fr 1fr 1.1fr;
@@ -191,6 +196,14 @@
   border: 1px solid var(--color-stroke);
   box-shadow: var(--shadow-glass);
   backdrop-filter: blur(var(--blur-glass)) saturate(170%);
+}
+
+@utility glass-fill {
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.14),
+    rgb(255 255 255 / 0.05)
+  );
 }
 
 @utility glass-strong {

@@ -80,12 +80,12 @@ Only the pieces that need clicks or keys run in the browser as client components
 
 ## Steps
 Work happens on a branch, `f0-design-system`, with one commit per step.
-- [ ] 1. Tokens in `app/globals.css`, the three fonts in `app/layout.tsx`, page title and description, home heading. (check: the home page shows Fraunces on night at both sizes)
-- [ ] 2. The lint rule for raw values. (check: it fails on a planted `#fff` and `p-[13px]`, passes without them)
-- [ ] 3. Small pieces: buttons, pills, tags, key, avatar, crew chip, input, textarea, checkbox, tabs. (check: type check and lint)
-- [ ] 4. Bigger pieces: panel, top bar, live tile, bug card, approval card, code box, toast, speech bubble. (check: type check and lint)
-- [ ] 5. The `/design-system` page and its production 404. (check: opens in dev; 404 from `next build` + `next start`)
-- [ ] 6. Compare with the image, list the differences, fix, compare again. (check: the list of what is left)
+- [x] 1. Tokens in `app/globals.css`, the three fonts in `app/layout.tsx`, page title and description, home heading. (check: the home page shows Fraunces on night at both sizes)
+- [x] 2. The lint rule for raw values. (check: it fails on a planted `#fff` and `p-[13px]`, passes without them)
+- [x] 3. Small pieces: buttons, pills, tags, key, avatar, crew chip, input, textarea, checkbox, tabs. (check: type check and lint)
+- [x] 4. Bigger pieces: panel, top bar, live tile, bug card, approval card, code box, toast, speech bubble. (check: type check and lint)
+- [x] 5. The `/design-system` page and its production 404. (check: opens in dev; 404 from `next build` + `next start`)
+- [x] 6. Compare with the image, list the differences, fix, compare again. (check: the list of what is left)
 
 ## Checks
 - `npm run lint`, `npx tsc --noEmit`, `npm run build`.
@@ -96,4 +96,15 @@ Work happens on a branch, `f0-design-system`, with one commit per step.
 - **Proves the principle:** change the amber token once, and the button, pill, toast, approval card and code box all change with it. Then put it back.
 
 ## Result
-Filled at close-out: what shipped, what changed from the plan, and why.
+**Shipped:** the tokens, the three fonts, the lint rule, every component in the plan, the `/design-system` page (404 in production) and the restyled home heading. 0 browser minutes, $0 of AI.
+
+**Changed from the plan**
+- The color codes shown on the page are read from `app/globals.css`, so the page can't show an old value.
+- Inputs also have an error state, because F1 needs one for "Your app didn't load".
+- `.playwright-mcp/` is in `.gitignore`, because Playwright saves its screenshots there.
+
+**Differences from the image that are left**
+- At 1440 px the bug title and the speech bubble wrap to two lines. The image is 1600 px wide.
+- The arrow in "14→5%" is longer: our copy of JetBrains Mono has no arrow, so another font draws it.
+- The background glow stays with the screen while you scroll. In the image it sits at the bottom of the page.
+- The "More states" panel is ours.

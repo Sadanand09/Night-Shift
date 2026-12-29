@@ -3,14 +3,16 @@ import { cx } from "@/lib/cx";
 import { ReturnIcon } from "./icons";
 
 const BASE =
-  "inline-flex shrink-0 items-center justify-center whitespace-nowrap font-semibold transition duration-150 ease-night pressed:scale-98 focused:focus-ring disabled:pointer-events-none disabled:opacity-35";
+  "inline-flex shrink-0 items-center justify-center border whitespace-nowrap font-semibold transition duration-150 ease-night pressed:scale-98 focused:focus-ring disabled:pointer-events-none disabled:opacity-35";
 
 const VARIANTS = {
-  primary: "bg-paper text-ink hovered:bg-paper-bright",
+  primary:
+    "border-transparent bg-paper text-ink hovered:bg-paper-bright pressed:brightness-85",
   /** Amber means "you're needed": Take over, Approve. Never decoration. */
-  amber: "bg-amber text-ink-amber hovered:bg-amber-bright",
+  amber:
+    "border-transparent bg-amber text-ink-amber hovered:bg-amber-bright pressed:brightness-85",
   ghost:
-    "border border-stroke bg-layer text-paper hovered:bg-layer-hover pressed:bg-layer-pressed",
+    "border-stroke bg-layer text-paper hovered:bg-layer-hover pressed:bg-layer-pressed",
 };
 
 const SIZES = {

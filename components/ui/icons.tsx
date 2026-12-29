@@ -45,6 +45,6 @@ export const CheckIcon = (props: IconProps) => (
 
 export const MoonIcon = (props: IconProps) => (
   <Icon fill="currentColor" stroke="none" {...props}>
-    <path d="M9.5 3.2A9 9 0 1 1 4.2 15 7.2 7.2 0 0 0 9.5 3.2Z" />
+    <path d="M8 1.5A10.5 10.5 0 1 1 4 21.3 10.8 10.8 0 0 0 8 1.5Z" />
   </Icon>
 );

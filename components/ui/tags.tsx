@@ -29,7 +29,7 @@ export function ViewTag({
 }
 
 const SMALL =
-  "inline-flex shrink-0 items-center rounded-tag px-1.75 py-1.25 text-tag font-bold tracking-tag uppercase";
+  "inline-flex shrink-0 items-center rounded-tag px-1.5 py-1 text-tag font-bold tracking-tag uppercase";
 
 const SEVERITIES = {
   high: "bg-red/18 text-red-soft",
